@@ -13,6 +13,8 @@
     <color name="color_text_body">#ffc9c9c9</color>
     <color name="color_text_default">#ff9e9e9e</color>
     <color name="color_divider">#33ffffff</color>
+    <color name="color_outline">#ff5c5c5c</color>
+    <color name="color_error">#fff2b8b5</color>
 
     <!-- 首页名句卡片的底：白天是极浅蓝，夜间改为深蓝灰 -->
     <color name="color_blue_whale_1">#ff16303d</color>

@@ -8,6 +8,7 @@ import android.content.Intent
 import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
+import androidx.core.app.TaskStackBuilder
 import me.javayhu.poetry.R
 import me.javayhu.poetry.data.LocalDataSource
 import me.javayhu.poetry.data.PoemContent
@@ -93,18 +94,17 @@ object WidgetSupport {
         if (poem.author.isEmpty()) poem.name else "${poem.name} · ${poem.author}"
 
     private fun openIntent(context: Context, poem: PoemContent): PendingIntent {
-        val intent = Intent(context, PoetryActivity::class.java).apply {
+        val detail = Intent(context, PoetryActivity::class.java).apply {
             putExtra(PoetryActivity.EXTRA_ID, poem.id)
             putExtra(PoetryActivity.EXTRA_TITLE, poem.name)
-            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
         }
+        // 用 parentActivityName 合成返回栈：从桌面微件进入详情后，返回键先回首页
+        val stack = TaskStackBuilder.create(context).addNextIntentWithParentStack(detail)
         // requestCode 用诗歌 id，点击不同诗词时能各自更新
-        return PendingIntent.getActivity(
-            context,
+        return stack.getPendingIntent(
             poem.id,
-            intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-        )
+        )!!
     }
 
     /** 触发指定小组件的全部实例重新取诗并刷新 */

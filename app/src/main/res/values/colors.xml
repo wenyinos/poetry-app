@@ -29,6 +29,9 @@
     <color name="color_text_title">#ff212121</color>
     <color name="color_text_body">#ff37474f</color>
     <color name="color_divider">#1f000000</color>
+    <!-- Material3 语义色 -->
+    <color name="color_outline">#ffbdbdbd</color>
+    <color name="color_error">#ffb3261e</color>
 
     <color name="color_theme_bluegrey">#ff607d8b</color>
     <color name="color_theme_green">#ff4caf50</color>

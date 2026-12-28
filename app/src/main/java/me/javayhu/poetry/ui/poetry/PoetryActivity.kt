@@ -11,8 +11,8 @@ import android.util.TypedValue
 import android.view.View
 import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import me.javayhu.poetry.R
 import me.javayhu.poetry.data.AppSettings
 import me.javayhu.poetry.data.FavoriteRepository
@@ -146,7 +146,7 @@ class PoetryActivity : AppCompatActivity() {
             getString(R.string.action_copy),
             getString(R.string.action_read_aloud),
         )
-        AlertDialog.Builder(this)
+        MaterialAlertDialogBuilder(this)
             .setItems(actions) { _, which ->
                 when (which) {
                     0 -> copyPoem()

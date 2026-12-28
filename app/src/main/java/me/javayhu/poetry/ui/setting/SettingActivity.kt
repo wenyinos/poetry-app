@@ -8,13 +8,13 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import androidx.recyclerview.widget.LinearLayoutManager
 import me.javayhu.poetry.PoetryApp
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import me.javayhu.poetry.R
 import me.javayhu.poetry.data.AppSettings
 import me.javayhu.poetry.data.RemoteDataSource
@@ -101,7 +101,7 @@ class SettingActivity : AppCompatActivity() {
 
     /** 主题切换：选中后立即生效，AppCompatDelegate 会重建界面 */
     private fun showThemePicker() {
-        AlertDialog.Builder(this)
+        MaterialAlertDialogBuilder(this)
             .setTitle(R.string.setting_theme_title)
             .setSingleChoiceItems(
                 AppSettings.THEME_LABELS.toTypedArray(),
@@ -116,7 +116,7 @@ class SettingActivity : AppCompatActivity() {
 
     /** 阅读字号：四档，改完回到详情页即生效 */
     private fun showFontPicker() {
-        AlertDialog.Builder(this)
+        MaterialAlertDialogBuilder(this)
             .setTitle(R.string.setting_font_title)
             .setSingleChoiceItems(
                 AppSettings.FONT_SIZE_LABELS.toTypedArray(),
@@ -145,7 +145,7 @@ class SettingActivity : AppCompatActivity() {
                 if (release == null) {
                     toast(getString(R.string.update_latest))
                 } else {
-                    AlertDialog.Builder(this)
+                    MaterialAlertDialogBuilder(this)
                         .setTitle(getString(R.string.update_available, release.version))
                         .setMessage(release.pageUrl)
                         .setNegativeButton(R.string.cancel, null)
@@ -181,7 +181,7 @@ class SettingActivity : AppCompatActivity() {
             toast(getString(R.string.download_all_done))
             return
         }
-        AlertDialog.Builder(this)
+        MaterialAlertDialogBuilder(this)
             .setTitle(R.string.setting_download_all)
             .setMessage(R.string.download_all_confirm)
             .setNegativeButton(R.string.cancel, null)
@@ -198,7 +198,7 @@ class SettingActivity : AppCompatActivity() {
                 ViewGroup.LayoutParams.WRAP_CONTENT,
             ).apply { setMargins(48, 32, 48, 32) }
         }
-        val dialog = AlertDialog.Builder(this)
+        val dialog = MaterialAlertDialogBuilder(this)
             .setTitle(R.string.download_all_running)
             .setView(bar)
             .setCancelable(false)
@@ -266,7 +266,7 @@ class SettingActivity : AppCompatActivity() {
     /** 让用户挑一款样式，再交给系统弹出「添加到主屏」的确认框 */
     private fun showWidgetPicker() {
         val labels = WIDGETS.map { getString(it.labelRes) }.toTypedArray()
-        AlertDialog.Builder(this)
+        MaterialAlertDialogBuilder(this)
             .setTitle(R.string.widget_pick_title)
             .setItems(labels) { _, which -> requestPin(WIDGETS[which]) }
             .setNegativeButton(R.string.cancel, null)

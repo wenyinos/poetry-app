@@ -18,42 +18,50 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/color_blue_500"
+        android:background="@drawable/bg_search_header"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="16dp"
-        android:paddingEnd="8dp"
-        android:paddingBottom="12dp">
+        android:paddingTop="2dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="14dp">
 
-        <EditText
-            android:id="@+id/searchInput"
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="0dp"
-            android:layout_height="40dp"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="@drawable/bg_search_box"
             android:hint="@string/search_hint"
-            android:imeOptions="actionSearch"
-            android:inputType="text"
-            android:maxLines="1"
-            android:paddingStart="14dp"
-            android:paddingEnd="14dp"
-            android:textColor="@color/color_text_title"
-            android:textColorHint="@color/color_text_default"
-            android:textSize="14sp"
-            android:autofillHints="" />
+            app:boxBackgroundColor="@color/color_surface"
+            app:boxCornerRadiusBottomEnd="24dp"
+            app:boxCornerRadiusBottomStart="24dp"
+            app:boxCornerRadiusTopEnd="24dp"
+            app:boxCornerRadiusTopStart="24dp"
+            app:boxStrokeColor="@color/color_blue_500"
+            app:hintTextColor="@color/color_text_default">
 
-        <TextView
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/searchInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:maxLines="1"
+                android:textColor="@color/color_text_title"
+                android:textSize="14sp"
+                android:autofillHints="" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/modeButton"
+            style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="wrap_content"
-            android:layout_height="40dp"
+            android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
             android:minWidth="56dp"
             android:text="@string/search_mode_title"
             android:textColor="@color/white"
-            android:textSize="14sp" />
+            app:strokeColor="@color/white" />
     </LinearLayout>
 
     <LinearLayout

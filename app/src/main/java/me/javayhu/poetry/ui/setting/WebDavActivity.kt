@@ -5,8 +5,8 @@ import android.os.Handler
 import android.os.Looper
 import android.view.View
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import me.javayhu.poetry.R
 import me.javayhu.poetry.data.FavoriteRepository
 import me.javayhu.poetry.data.FavoriteStore
@@ -92,7 +92,7 @@ class WebDavActivity : AppCompatActivity() {
             toast(getString(R.string.webdav_not_configured))
             return
         }
-        AlertDialog.Builder(this)
+        MaterialAlertDialogBuilder(this)
             .setMessage(if (upload) R.string.webdav_upload_confirm else R.string.webdav_download_confirm)
             .setNegativeButton(R.string.cancel, null)
             .setPositiveButton(R.string.confirm) { _, _ -> doOverwrite(config, upload) }

@@ -110,7 +110,7 @@ class ShareActivity : AppCompatActivity() {
 
     /** 预览区直接复用模板配色，所见即所得 */
     private fun applyPreviewColors() {
-        binding.previewBox.setBackgroundColor(template.bgColor)
+        binding.previewBox.setCardBackgroundColor(template.bgColor)
         binding.shareTitle.setTextColor(template.titleColor)
         binding.shareMeta.setTextColor(template.metaColor)
         binding.shareContent.setTextColor(template.bodyColor)

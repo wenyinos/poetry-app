@@ -18,7 +18,7 @@
 | minSdk | **28（Android 9）** |
 | targetSdk / compileSdk | **36（Android 16）** |
 | 架构 | 纯 Kotlin 无 native 库，**天然支持 64 位**（arm64-v8a、armeabi-v7a、x86_64） |
-| 依赖 | 仅 AndroidX + Material，无第三方 SDK |
+| 依赖 | 仅 AndroidX + Material 3，无第三方 SDK |
 | 构建 | Gradle 8.14.5 + AGP 8.13.2 + Kotlin 2.2.20 + JDK 21 |
 
 ## 构建（全程在 GitHub Actions，本地无需 Android 工具链）
@@ -39,7 +39,7 @@
 
 > **首次安装必须先卸载官方原版诗鲸。** 本工程的签名与官方（`CN=javayhu`）不同，
 > Android 不允许签名不一致的同包名应用互相覆盖 —— 官方私钥不可得，无法绕过。
-> 版本号为 `versionCode 93 / versionName 4.0.3`，高于官方的 `91 / 4.0.1`。
+> 当前版本为 `versionCode 98 / versionName 4.1.3`，高于官方的 `91 / 4.0.1`。
 >
 > **从 v4.0.3 起，后续版本可直接覆盖升级**：CI 使用固定的发布密钥签名，
 > 不再依赖每次构建都会重新生成的 debug 密钥。

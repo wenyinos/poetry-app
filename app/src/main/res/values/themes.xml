@@ -1,13 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.Poetry" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <!-- 全局圆角体系：小 8dp / 中 16dp / 大 20dp -->
+    <style name="ShapeAppearance.Poetry.Small" parent="ShapeAppearance.Material3.Corner.Small">
+        <item name="cornerSize">8dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Poetry.Medium" parent="ShapeAppearance.Material3.Corner.Medium">
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Poetry.Large" parent="ShapeAppearance.Material3.Corner.Large">
+        <item name="cornerSize">20dp</item>
+    </style>
+
+    <!-- 弹窗：28dp 大圆角 -->
+    <style name="ShapeAppearanceOverlay.Poetry.Dialog" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">28dp</item>
+    </style>
+
+    <style name="ThemeOverlay.Poetry.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.Poetry.Dialog</item>
+        <!-- MaterialAlertDialogBuilder 在 API 28+ 直接读这个属性设置圆角 -->
+        <item name="android:dialogCornerRadius">28dp</item>
+    </style>
+
+    <style name="Theme.Poetry" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/color_blue_500</item>
-        <item name="colorPrimaryVariant">@color/color_blue_700</item>
         <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/color_blue_100</item>
+        <item name="colorOnPrimaryContainer">@color/color_blue_900</item>
         <item name="colorSecondary">@color/color_blue_300</item>
-        <item name="colorSecondaryVariant">@color/color_blue_500</item>
         <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/color_blue_50</item>
+        <item name="colorOnSecondaryContainer">@color/color_blue_900</item>
+        <item name="colorSurface">@color/color_surface</item>
+        <item name="colorOnSurface">@color/color_text_title</item>
+        <item name="colorSurfaceVariant">@color/color_blue_whale_1</item>
+        <item name="colorOnSurfaceVariant">@color/color_text_default</item>
+        <item name="colorOutline">@color/color_outline</item>
+        <item name="colorError">@color/color_error</item>
+        <item name="colorOnError">@color/white</item>
+
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.Poetry.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Poetry.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.Poetry.Large</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Poetry.MaterialAlertDialog</item>
+        <item name="chipStyle">@style/Widget.Poetry.Chip</item>
+
         <item name="android:windowBackground">@color/background_window</item>
 
         <!--
@@ -21,15 +62,26 @@
         <item name="android:windowLightNavigationBar">true</item>
     </style>
 
-    <style name="Toolbar.Poetry" parent="Widget.MaterialComponents.Toolbar.Primary">
+    <!-- 胶囊圆角 chip：显式指定 shapeAppearance，避免被 M3 默认圆角覆盖 -->
+    <style name="ShapeAppearance.Poetry.Chip" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <style name="Widget.Poetry.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="shapeAppearance">@style/ShapeAppearance.Poetry.Chip</item>
+        <item name="chipCornerRadius">16dp</item>
+    </style>
+
+    <style name="Toolbar.Poetry" parent="Widget.Material3.Toolbar">
         <item name="titleTextAppearance">@style/TextAppearance.Poetry.Toolbar</item>
     </style>
 
-    <style name="TextAppearance.Poetry.Toolbar" parent="TextAppearance.MaterialComponents.Headline6">
-        <item name="android:textSize">18sp</item>
+    <style name="TextAppearance.Poetry.Toolbar" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">20sp</item>
     </style>
 
-    <style name="TextAppearance.Poetry.PoemBody" parent="TextAppearance.MaterialComponents.Body1">
+    <style name="TextAppearance.Poetry.PoemBody" parent="TextAppearance.Material3.BodyLarge">
         <item name="android:textSize">17sp</item>
         <item name="android:lineSpacingMultiplier">1.6</item>
         <item name="android:textColor">@color/color_text_body</item>

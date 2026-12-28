@@ -9,7 +9,7 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/color_blue_500"
+        android:background="@drawable/bg_toolbar"
         app:navigationIcon="?attr/homeAsUpIndicator"
         app:title="@string/title_favorite"
         app:titleTextColor="@color/white" />

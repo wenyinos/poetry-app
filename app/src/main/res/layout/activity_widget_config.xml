@@ -9,7 +9,7 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/color_blue_500"
+        android:background="@drawable/bg_toolbar"
         app:navigationIcon="?attr/homeAsUpIndicator"
         app:title="@string/title_widget_config"
         app:titleTextColor="@color/white" />
@@ -125,7 +125,7 @@
                 app:singleLine="true"
                 app:singleSelection="true" />
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
+            <com.google.android.material.materialswitch.MaterialSwitch
                 android:id="@+id/sourceSwitch"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
